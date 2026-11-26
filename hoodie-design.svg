@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Original black hoodie design, front and back</title>
+  <desc id="desc">A plain black pullover hoodie with an original silver-gray celestial botanical illustration on the front and a different large ornamental moon-and-raven illustration on the back. No fur trim.</desc>
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292a2d"/><stop offset=".52" stop-color="#101113"/><stop offset="1" stop-color="#050506"/></linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#e4e0d8"/><stop offset=".55" stop-color="#aaa9a5"/><stop offset="1" stop-color="#f1ede4"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="11"/></filter>
+    <g id="hoodie">
+      <path d="M145 156 Q165 115 205 108 L247 87 Q300 140 353 87 L395 108 Q435 115 455 156 L520 237 464 284 422 245 442 607 Q300 644 158 607 L178 245 136 284 80 237Z" fill="url(#cloth)" stroke="#414247" stroke-width="4"/>
+      <path d="M247 88 Q250 31 300 25 Q350 31 353 88 Q341 134 300 150 Q259 134 247 88Z" fill="#09090b" stroke="#45464a" stroke-width="5"/>
+      <path d="M262 99 Q300 129 338 99" fill="none" stroke="#343539" stroke-width="4"/>
+      <path d="M158 178 Q193 187 228 162 M442 178 Q407 187 372 162" fill="none" stroke="#343539" stroke-width="4"/>
+      <path d="M178 245 L158 607 M422 245 L442 607" fill="none" stroke="#3a3b3f" stroke-width="3" opacity=".8"/>
+      <path d="M202 525 Q300 548 398 525 L390 588 Q300 611 210 588Z" fill="#080809" stroke="#45464a" stroke-width="4"/>
+      <path d="M137 237 Q170 253 185 275 L171 316 Q144 309 119 286Z M463 237 Q430 253 415 275 L429 316 Q456 309 481 286Z" fill="#080809" stroke="#45464a" stroke-width="4"/>
+      <path d="M251 132 Q300 169 349 132" fill="none" stroke="#37383b" stroke-width="3"/>
+      <path d="M260 139 L255 184 M340 139 L345 184" stroke="#9b9b99" stroke-width="3"/>
+    </g>
+    <g id="frontArt" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M300 236 C270 268 250 302 252 338 C255 373 282 397 300 415 C318 397 345 373 348 338 C350 302 330 268 300 236Z" stroke-width="5"/>
+      <path d="M300 267 C282 291 278 311 300 333 C322 311 318 291 300 267Z" stroke-width="4"/>
+      <path d="M300 333 C282 354 284 377 300 393 C316 377 318 354 300 333Z" stroke-width="4"/>
+      <path d="M252 304 C225 285 211 263 208 244 C232 252 248 267 260 286 M348 304 C375 285 389 263 392 244 C368 252 352 267 340 286" stroke-width="4"/>
+      <path d="M252 343 C226 334 207 339 188 357 C216 360 236 372 257 391 M348 343 C374 334 393 339 412 357 C384 360 364 372 343 391" stroke-width="4"/>
+      <path d="M300 415 C274 435 249 447 226 448 M300 415 C326 435 351 447 374 448" stroke-width="4"/>
+      <path d="M223 246 C216 230 216 218 221 206 M377 246 C384 230 384 218 379 206 M188 357 L168 349 M412 357 L432 349" stroke-width="3"/>
+      <circle cx="300" cy="219" r="8" fill="url(#ink)" stroke="none"/>
+      <path d="M300 193 L306 207 L321 213 L306 219 L300 234 L294 219 L279 213 L294 207Z" fill="url(#ink)" stroke="none"/>
+      <path d="M231 466 Q300 488 369 466 M245 482 Q300 499 355 482" stroke-width="3"/>
+      <path d="M300 449 L300 501 M278 501 L322 501" stroke-width="3"/>
+      <path d="M270 514 Q300 503 330 514" stroke-width="3"/>
+      <text x="300" y="540" text-anchor="middle" fill="url(#ink)" stroke="none" font-family="serif" font-size="17" letter-spacing="5">NIGHT GARDEN</text>
+    </g>
+    <g id="backArt" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="900" cy="315" r="102" stroke-width="4"/>
+      <path d="M900 214 A101 101 0 0 0 900 416 A70 101 0 0 1 900 214Z" fill="#c9c4ba" stroke-width="3"/>
+      <path d="M900 239 L900 392 M879 261 Q900 247 921 261 M879 370 Q900 383 921 370" stroke-width="3"/>
+      <path d="M900 410 C870 440 838 452 807 452 C833 426 845 397 849 369 C865 389 882 400 900 410Z" fill="#111214" stroke-width="4"/>
+      <path d="M900 410 C930 440 962 452 993 452 C967 426 955 397 951 369 C935 389 918 400 900 410Z" fill="#111214" stroke-width="4"/>
+      <path d="M900 392 C888 367 869 352 843 345 C860 367 868 387 870 410 M900 392 C912 367 931 352 957 345 C940 367 932 387 930 410" stroke-width="4"/>
+      <path d="M900 431 C872 466 850 491 843 531 M900 431 C928 466 950 491 957 531 M843 531 Q900 553 957 531" stroke-width="4"/>
+      <path d="M842 451 C816 460 798 478 785 502 C812 488 834 483 856 483 M958 451 C984 460 1002 478 1015 502 C988 488 966 483 944 483" stroke-width="4"/>
+      <path d="M900 449 L900 544 M884 544 L916 544" stroke-width="3"/>
+      <path d="M900 205 L907 221 L924 228 L907 235 L900 252 L893 235 L876 228 L893 221Z" fill="url(#ink)" stroke="none"/>
+      <circle cx="792" cy="325" r="5" fill="url(#ink)" stroke="none"/><circle cx="1008" cy="325" r="5" fill="url(#ink)" stroke="none"/>
+      <path d="M820 552 Q900 574 980 552 M842 570 Q900 587 958 570" stroke-width="3"/>
+      <text x="900" y="614" text-anchor="middle" fill="url(#ink)" stroke="none" font-family="serif" font-size="18" letter-spacing="6">AFTER DARK</text>
+    </g>
+  </defs>
+  <rect width="1200" height="800" fill="#e8e5df"/>
+  <ellipse cx="300" cy="692" rx="238" ry="22" fill="#171719" opacity=".2" filter="url(#shadow)"/>
+  <ellipse cx="900" cy="692" rx="238" ry="22" fill="#171719" opacity=".2" filter="url(#shadow)"/>
+  <g transform="translate(0 40)"><use href="#hoodie"/><use href="#frontArt"/><text x="300" y="730" text-anchor="middle" fill="#55565a" font-family="sans-serif" font-size="17" font-weight="700" letter-spacing="5">FRONT</text></g>
+  <g transform="translate(600 40)"><use href="#hoodie"/><use href="#backArt"/><text x="900" y="730" text-anchor="middle" fill="#55565a" font-family="sans-serif" font-size="17" font-weight="700" letter-spacing="5">BACK</text></g>
+</svg>
