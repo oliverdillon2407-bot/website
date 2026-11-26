@@ -1,218 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omnibus | Store</title>
   <style>
-    :root { --bg:#e9ecef; --surface:#f4f5f7; --card:#f8f9fa; --text:#1f2428; --muted:#5c6670; --border:#d1d7de; --accent:#2c353d; --accent-hover:#1a2026; --danger:#b42318; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.5; min-height:100vh; display:flex; flex-direction:column; }
-    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
-    .nav-container { max-width:1100px; margin:auto; padding:1rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; }
-    .brand { font-size:1.5rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    .search-box { flex:1; max-width:340px; min-width:200px; }
-    .search-box input { width:100%; padding:.55rem .9rem; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); outline:none; }
-    .search-box input:focus,.form-group input:focus,.form-group select:focus { outline:2px solid var(--accent); outline-offset:1px; }
-    .filter-bar { max-width:1100px; margin:1.25rem auto .5rem; padding:0 1.25rem; display:flex; gap:.5rem; flex-wrap:wrap; }
-    .filter-btn { padding:.45rem .95rem; border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:20px; cursor:pointer; }
-    .filter-btn:hover,.filter-btn.active { background:var(--accent); color:#f8f9fa; border-color:var(--accent); }
-    main { max-width:1100px; width:100%; margin:1rem auto 3rem; padding:0 1.25rem; flex:1; }
-    .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; }
-    .product-card { background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; transition:transform .15s ease; }
-    .product-card:hover { transform:translateY(-2px); }
-    .product-img { width:100%; height:240px; object-fit:cover; background:#dce1e6; display:block; }
-    .product-info { padding:1rem; display:flex; flex-direction:column; flex:1; }
-    .product-cat { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:.25rem; }
-    .product-title { font-size:1.05rem; font-weight:600; margin-bottom:.35rem; }
-    .product-desc { font-size:.88rem; color:var(--muted); margin-bottom:1rem; flex:1; }
-    .product-bottom { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:auto; }
-    .product-price { font-size:1.1rem; font-weight:700; }
-    .btn { padding:.5rem 1rem; background:var(--accent); color:#f8f9fa; border:none; border-radius:6px; cursor:pointer; text-decoration:none; text-align:center; }
-    .btn:hover { background:var(--accent-hover); }
-    .btn-danger { background:var(--danger); padding:.35rem .65rem; font-size:.8rem; margin-top:.6rem; width:100%; }
-    #admin-panel { display:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:2rem; }
-    #admin-panel h2 { font-size:1.2rem; margin-bottom:1rem; }
-    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.9rem; margin-bottom:1rem; }
-    .form-group { display:flex; flex-direction:column; gap:.3rem; }
-    .form-group label { font-size:.85rem; font-weight:600; color:var(--muted); }
-    .form-group input,.form-group select { padding:.55rem; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); }
-    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(20,24,28,.55); align-items:center; justify-content:center; padding:1rem; z-index:200; }
-    .modal { background:var(--surface); border:1px solid var(--border); border-radius:8px; max-width:420px; width:100%; padding:1.5rem; }
-    .modal h3 { margin-bottom:.4rem; }
-    .modal p { font-size:.9rem; color:var(--muted); margin-bottom:1rem; }
-    .modal-actions { display:flex; justify-content:flex-end; gap:.6rem; margin-top:1rem; }
-    .btn-secondary { background:transparent; color:var(--text); border:1px solid var(--border); }
-    .btn-secondary:hover { background:var(--bg); }
-    footer { background:var(--surface); border-top:1px solid var(--border); padding:1.25rem; text-align:center; font-size:.85rem; color:var(--muted); }
-    .owner-link { background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:.85rem; margin-left:.5rem; }
-    .empty-msg { grid-column:1/-1; text-align:center; padding:3rem 1rem; color:var(--muted); }
+    :root{--bg:#111214;--surface:#18191b;--card:#202124;--text:#eceae4;--muted:#aaa79f;--border:#36383b;--accent:#77735f;--accent-hover:#918d79;--danger:#8e2f27}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Impact,"Arial Narrow",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{background:linear-gradient(rgba(17,18,20,.96),rgba(17,18,20,.96)),repeating-linear-gradient(135deg,#222 0,#222 1px,#111 1px,#111 5px);color:var(--text);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+    header{background:rgba(24,25,27,.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+    .nav-container{max-width:1100px;margin:auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{font-size:1.65rem;letter-spacing:.16em;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+    .search-box{flex:1;max-width:340px;min-width:200px}.search-box input{width:100%;padding:.55rem .9rem;border:1px solid var(--border);border-radius:2px;background:#111214;color:var(--text);font-family:"Segoe UI",sans-serif;outline:none}.search-box input:focus{border-color:#aaa79f}
+    .filter-bar{max-width:1100px;margin:1.25rem auto .5rem;padding:0 1.25rem;display:flex;gap:.5rem;flex-wrap:wrap}.filter-btn{padding:.45rem .95rem;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:2px;cursor:pointer;letter-spacing:.04em}.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#111;border-color:var(--accent)}
+    main{max-width:1100px;width:100%;margin:1rem auto 3rem;padding:0 1.25rem;flex:1}.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+    .product-card{background:var(--card);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% 96%,97% 100%,0 100%)}
+    .product-img{width:100%;height:240px;object-fit:cover;background:#292a2c;display:block;filter:contrast(1.08) saturate(.72)}
+    .product-info{padding:1rem;display:flex;flex-direction:column;flex:1}.product-cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:#817d70;margin-bottom:.25rem}.product-title{font-family:"Arial Narrow",sans-serif;font-size:1.08rem;font-weight:800;letter-spacing:.02em;margin-bottom:.35rem}.product-desc{font-family:"Segoe UI",sans-serif;font-size:.86rem;color:var(--muted);margin-bottom:1rem;flex:1}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto}.product-price{font-size:1.1rem;font-weight:800}.btn{padding:.5rem 1rem;background:var(--accent);color:#111;border:1px solid #918d79;border-radius:2px;cursor:pointer;text-decoration:none;text-align:center;font-family:"Arial Narrow",sans-serif;font-weight:800;letter-spacing:.04em}.btn:hover{background:var(--accent-hover)}.btn-danger{background:var(--danger);color:#fff;border-color:#b24a40;padding:.35rem .65rem;font-size:.75rem;margin-top:.6rem;width:100%}
+    #admin-panel{display:none;background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:2rem}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:1rem}.form-group{display:flex;flex-direction:column;gap:.3rem}.form-group label{font-family:"Segoe UI",sans-serif;font-size:.85rem;font-weight:700;color:var(--muted)}.form-group input,.form-group select{font-family:"Segoe UI",sans-serif;padding:.55rem;border:1px solid var(--border);border-radius:2px;background:#111214;color:var(--text)}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(5,5,6,.78);align-items:center;justify-content:center;padding:1rem;z-index:200}.modal{background:var(--surface);border:1px solid var(--border);width:100%;max-width:420px;padding:1.5rem}.modal h3{margin-bottom:.4rem}.modal p{font-family:"Segoe UI",sans-serif;font-size:.9rem;color:var(--muted);margin-bottom:1rem}.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:1.25rem;text-align:center;font-family:"Segoe UI",sans-serif;font-size:.85rem;color:var(--muted)}.owner-link{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-family:"Segoe UI",sans-serif;font-size:.85rem;margin-left:.5rem}.empty-msg{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
   </style>
 </head>
 <body>
-  <header><div class="nav-container"><div class="brand">Omnibus</div><div class="search-box"><input type="search" id="searchInput" placeholder="Search items..." aria-label="Search items" oninput="renderProducts()" /></div></div></header>
-  <nav class="filter-bar" id="filterBar" aria-label="Product categories">
-    <button class="filter-btn active" onclick="setCategory('All',this)">All</button><button class="filter-btn" onclick="setCategory('Apparel',this)">Apparel</button><button class="filter-btn" onclick="setCategory('Accessories',this)">Accessories</button><button class="filter-btn" onclick="setCategory('Digital',this)">Digital</button><button class="filter-btn" onclick="setCategory('Other',this)">Other</button>
-  </nav>
+  <header><div class="nav-container"><div class="brand">Omnibus</div><div class="search-box"><input type="search" id="searchInput" placeholder="Search items..." aria-label="Search items" oninput="renderProducts()"></div></div></header>
+  <nav class="filter-bar" aria-label="Product categories"><button class="filter-btn active" onclick="setCategory('All',this)">All</button><button class="filter-btn" onclick="setCategory('Apparel',this)">Apparel</button><button class="filter-btn" onclick="setCategory('Accessories',this)">Accessories</button><button class="filter-btn" onclick="setCategory('Digital',this)">Digital</button><button class="filter-btn" onclick="setCategory('Other',this)">Other</button></nav>
   <main>
-    <section id="admin-panel" aria-label="Owner product controls">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>Add New Item to Omnibus</h2><button class="btn btn-secondary" onclick="logoutAdmin()">Close Panel</button></div>
-      <form id="addProductForm" onsubmit="addProduct(event)"><div class="form-grid">
-        <div class="form-group"><label for="pName">Item Name *</label><input type="text" id="pName" required /></div>
-        <div class="form-group"><label for="pPrice">Price ($) *</label><input type="number" id="pPrice" step="0.01" min="0" required /></div>
-        <div class="form-group"><label for="pCategory">Category *</label><select id="pCategory"><option>Apparel</option><option>Accessories</option><option>Digital</option><option>Other</option></select></div>
-        <div class="form-group"><label for="pImage">Upload Photo *</label><input type="file" id="pImage" accept="image/*" required /></div>
-        <div class="form-group"><label for="pDesc">Short Description</label><input type="text" id="pDesc" /></div>
-        <div class="form-group"><label for="pLink">Payment Link (Optional)</label><input type="url" id="pLink" /></div>
-      </div><button type="submit" class="btn">Publish Item to Store</button></form>
-    </section>
+    <section id="admin-panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>Add New Item</h2><button class="btn btn-secondary" onclick="logoutAdmin()">Close Panel</button></div><form id="addProductForm" onsubmit="addProduct(event)"><div class="form-grid">
+      <div class="form-group"><label for="pName">Item Name *</label><input id="pName" required></div><div class="form-group"><label for="pPrice">Price ($) *</label><input id="pPrice" type="number" step="0.01" min="0" required></div><div class="form-group"><label for="pCategory">Category *</label><select id="pCategory"><option>Apparel</option><option>Accessories</option><option>Digital</option><option>Other</option></select></div><div class="form-group"><label for="pImage">Upload Photo *</label><input id="pImage" type="file" accept="image/*" required></div><div class="form-group"><label for="pDesc">Short Description</label><input id="pDesc"></div><div class="form-group"><label for="pLink">Payment Link</label><input id="pLink" type="url"></div>
+    </div><button class="btn" type="submit">Publish Item</button></form></section>
     <div class="product-grid" id="productGrid"></div>
   </main>
-  <div class="modal-backdrop" id="orderModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h3 id="modalTitle">Order Item</h3><p id="modalPrice"></p>
-    <div class="form-group" style="margin-bottom:.75rem"><label for="buyerName">Your Name</label><input type="text" id="buyerName" /></div>
-    <div class="form-group" style="margin-bottom:.75rem"><label for="buyerContact">Contact (Instagram, Phone, or Email)</label><input type="text" id="buyerContact" /></div>
-    <div class="form-group"><label for="buyerNotes">Notes (Size, Pickup/Delivery)</label><input type="text" id="buyerNotes" /></div>
-    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn" onclick="submitOrder()">Request Order</button></div>
-  </div></div>
+  <div class="modal-backdrop" id="orderModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">Order Item</h3><p id="modalPrice"></p><div class="form-group" style="margin-bottom:.75rem"><label for="buyerName">Your Name</label><input id="buyerName"></div><div class="form-group" style="margin-bottom:.75rem"><label for="buyerContact">Contact</label><input id="buyerContact"></div><div class="form-group"><label for="buyerNotes">Notes</label><input id="buyerNotes"></div><div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn" onclick="submitOrder()">Request Order</button></div></div></div>
   <footer>&copy; <span id="year"></span> Omnibus. All rights reserved. <button class="owner-link" onclick="loginAdmin()">Owner Login</button></footer>
   <script>
-    const ADMIN_PIN = "1234";
-    let isAdmin = false;
-    let currentCategory = "All";
-    let selectedProduct = null;
-
-    function garmentImage(type, color, label) {
-      let garment;
-      if (type === "hoodie") {
-        garment = `<path d="M205 102l37-21h116l37 21 68 70-41 47-36-28 16 153H201l16-153-36 28-41-47z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M242 82c2-42 114-42 116 0l-22 43h-72z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M258 91q42 34 84 0l-15 28h-54z" fill="#090a0b"/><path d="M220 207l-19 144m179-144 19 144" stroke="#55575a" stroke-width="2" fill="none"/>`;
-      } else if (type === "tee") {
-        garment = `<path d="M217 104l40-22q43 38 86 0l40 22 77 63-42 52-45-31 13 154H214l13-154-45 31-42-52z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M257 84q0 52 43 52t43-52" fill="none" stroke="#57595c" stroke-width="5"/><path d="M220 210l-6 162m172-162 6 162" stroke="#55575a" stroke-width="2" fill="none"/>`;
-      } else if (type === "crewneck") {
-        garment = `<path d="M205 104l40-22q55 38 110 0l40 22 75 66-40 51-44-31 14 154H200l14-154-44 31-40-51z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M259 84q0 48 41 48t41-48" fill="none" stroke="#777" stroke-width="8"/><path d="M204 342q82 18 174 0m-158 27q70 12 142 0" stroke="#55575a" stroke-width="4" fill="none"/>`;
-      } else if (type === "cap") {
-        garment = `<path d="M145 274q8-143 155-157 141 3 155 157z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M145 274q155-36 340 9-35 47-141 44-130-2-199-53z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M300 124v133m-77-97q74 35 154 0" fill="none" stroke="#55575a" stroke-width="3"/>`;
-      } else {
-        garment = `<path d="M195 163h210l25 212H170z" fill="${color}" stroke="#34363a" stroke-width="4"/><path d="M235 163v-42q0-42 65-42t65 42v42m-130 0v-42q0-42 65-42t65 42v42" fill="none" stroke="${color}" stroke-width="16"/><path d="M235 164v-43q0-42 65-42t65 42v43" fill="none" stroke="#55575a" stroke-width="4"/>`;
-      }
-      const smallLabel = `<text x="300" y="278" text-anchor="middle" fill="#dedbd2" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="3">OMNIBUS</text>`;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#e2e3e3"/><ellipse cx="300" cy="391" rx="173" ry="13" fill="#17181a" opacity=".15"/>${garment}${smallLabel}<text x="300" y="425" text-anchor="middle" fill="#65676a" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    const ADMIN_PIN="1234";let isAdmin=false,currentCategory="All",selectedProduct=null;
+    function createGarment(type,color,subtitle){
+      let shape;
+      if(type==="hoodie")shape=`<path d="M205 102l37-21h116l37 21 68 70-41 47-36-28 16 153H201l16-153-36 28-41-47z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M242 82c2-42 114-42 116 0l-22 43h-72z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M220 207l-19 144m179-144 19 144" stroke="#77756b" stroke-width="2" fill="none"/><path d="M250 145q50 24 100 0" stroke="#77756b" stroke-width="2" fill="none"/>`;
+      else if(type==="tee")shape=`<path d="M217 104l40-22q43 38 86 0l40 22 77 63-42 52-45-31 13 154H214l13-154-45 31-42-52z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M257 84q0 52 43 52t43-52" fill="none" stroke="#77756b" stroke-width="5"/><path d="M220 210l-6 162m172-162 6 162" stroke="#77756b" stroke-width="2" fill="none"/>`;
+      else if(type==="crewneck")shape=`<path d="M205 104l40-22q55 38 110 0l40 22 75 66-40 51-44-31 14 154H200l14-154-44 31-40-51z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M259 84q0 48 41 48t41-48" fill="none" stroke="#77756b" stroke-width="8"/>`;
+      else if(type==="cap")shape=`<path d="M145 274q8-143 155-157 141 3 155 157z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M145 274q155-36 340 9-35 47-141 44-130-2-199-53z" fill="${color}" stroke="#4a4a45" stroke-width="4"/>`;
+      else shape=`<path d="M195 163h210l25 212H170z" fill="${color}" stroke="#4a4a45" stroke-width="4"/><path d="M235 164v-43q0-42 65-42t65 42v43" fill="none" stroke="#77756b" stroke-width="14"/>`;
+      const scratches=`<g stroke="#d1cbb9" stroke-width="2" opacity=".32"><path d="M238 215l32 18m72-19l-28 35m-78 74l61-18m78 14l-43 38"/><path d="M250 300l18-8m54 64l40-12"/></g>`;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><defs><pattern id="noise" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 9h18M9 0v18" stroke="#999" stroke-width=".3" opacity=".15"/></pattern></defs><rect width="600" height="450" fill="#b3b0a5"/><rect width="600" height="450" fill="url(#noise)"/><ellipse cx="300" cy="391" rx="173" ry="13" fill="#17181a" opacity=".25"/>${shape}${scratches}<text x="300" y="278" text-anchor="middle" fill="#d8d3c4" font-family="Impact,Arial,sans-serif" font-size="11" letter-spacing="5" transform="rotate(-3 300 278)">OMNIBUS</text><text x="300" y="425" text-anchor="middle" fill="#53524d" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">${subtitle}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
     }
-
-    const defaultProducts = [
-      { id:1, name:"Omnibus Black Hoodie", price:"35.00", category:"Apparel", desc:"Plain black oversized hoodie with a tiny Omnibus label.", image:garmentImage("hoodie","#08090a","BLACK HOODIE"), link:"" },
-      { id:2, name:"Matte Vinyl Sticker Pack", price:"5.00", category:"Accessories", desc:"Set of 4 weatherproof matte stickers for laptops and bottles.", image:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="600" height="450" fill="#cfd5dc"/><text x="300" y="225" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#2c353d">Sticker Pack</text></svg>'), link:"" },
-      { id:3, name:"Washed Charcoal Box Tee", price:"24.00", category:"Apparel", desc:"Relaxed cotton tee in washed charcoal with a small, clean chest mark.", image:garmentImage("tee","#343538","WASHED CHARCOAL") ,link:"" },
-      { id:4, name:"Forest Green Pullover", price:"38.00", category:"Apparel", desc:"Everyday fleece pullover in deep forest green with subtle Omnibus branding.", image:garmentImage("hoodie","#263b32","FOREST GREEN"), link:"" },
-      { id:5, name:"Natural Cotton Tee", price:"22.00", category:"Apparel", desc:"Soft off-white cotton T-shirt with understated branding near the hem.", image:garmentImage("tee","#d5cdbb","NATURAL COTTON"), link:"" },
-      { id:6, name:"Midnight Crewneck", price:"34.00", category:"Apparel", desc:"Classic crewneck sweatshirt in deep navy with a small tonal-free chest print.", image:garmentImage("crewneck","#202b3c","MIDNIGHT NAVY"), link:"" },
-      { id:7, name:"Everyday Canvas Tote", price:"16.00", category:"Accessories", desc:"Natural canvas carry-all with a simple Omnibus mark. Lightweight and reusable.", image:garmentImage("tote","#c7b99d","NATURAL CANVAS"), link:"" },
-      { id:8, name:"Washed Black Cap", price:"18.00", category:"Accessories", desc:"Low-profile washed black cap with a tiny front logo.", image:garmentImage("cap","#252629","WASHED BLACK"), link:"" }
+    const stickerImage="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="600" height="450" fill="#8d8b80"/><text x="300" y="225" text-anchor="middle" font-family="Impact,sans-serif" font-size="34" letter-spacing="5" fill="#222">STICKER PACK</text></svg>');
+    const defaultProducts=[
+      {id:1,name:"Omnibus Ash Hoodie",price:"35.00",category:"Apparel",desc:"Heavy black fleece with a tiny washed Omnibus mark.",image:createGarment("hoodie","#090a0b","BLACK HOODIE"),link:""},
+      {id:2,name:"Matte Vinyl Sticker Pack",price:"5.00",category:"Accessories",desc:"Weatherproof matte stickers with a worn, printed finish.",image:stickerImage,link:""},
+      {id:3,name:"Charcoal Box Tee",price:"24.00",category:"Apparel",desc:"Relaxed charcoal tee with a muted, distressed chest mark.",image:createGarment("tee","#303136","CHARCOAL TEE"),link:""},
+      {id:4,name:"Faded Forest Hoodie",price:"38.00",category:"Apparel",desc:"Deep green fleece with faded seams and a small tonal label.",image:createGarment("hoodie","#26352e","FADED FOREST"),link:""},
+      {id:5,name:"Vintage Bone Tee",price:"22.00",category:"Apparel",desc:"Off-white cotton tee with rough-edge print texture.",image:createGarment("tee","#aaa797","BONE COTTON"),link:""},
+      {id:6,name:"Rusted Navy Crewneck",price:"34.00",category:"Apparel",desc:"Washed navy crewneck with subtle garment-faded imperfections.",image:createGarment("crewneck","#252b35","RUSTED NAVY"),link:""},
+      {id:7,name:"Workwear Canvas Tote",price:"16.00",category:"Accessories",desc:"Thick natural canvas tote with a simple distressed Omnibus stamp.",image:createGarment("tote","#81785f","WORKWEAR CANVAS"),link:""},
+      {id:8,name:"Faded Black Cap",price:"18.00",category:"Accessories",desc:"Low-profile worn-black cap with a tiny front label.",image:createGarment("cap","#242528","FADED BLACK"),link:""}
     ];
-
-    let products;
-    try {
-      const savedProducts = JSON.parse(localStorage.getItem("omnibus_products"));
-      products = Array.isArray(savedProducts) ? savedProducts : [];
-    } catch (error) {
-      products = [];
-    }
-    defaultProducts.forEach(defaultProduct => {
-      const existing = products.find(product => product.id === defaultProduct.id);
-      if (!existing) products.push(defaultProduct);
-      else if (defaultProduct.id === 1) {
-        existing.name = defaultProduct.name;
-        existing.desc = defaultProduct.desc;
-        existing.image = defaultProduct.image;
-      }
-    });
-    saveProducts();
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function saveProducts() {
-      try { localStorage.setItem("omnibus_products", JSON.stringify(products)); }
-      catch (error) { alert("Your browser storage is full. Remove some products or use smaller images."); }
-    }
-    function setCategory(category, button) {
-      currentCategory = category;
-      document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      renderProducts();
-    }
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      grid.innerHTML = "";
-      const filtered = products.filter(product => (currentCategory === "All" || product.category === currentCategory) && ((product.name || "").toLowerCase().includes(query) || (product.desc || "").toLowerCase().includes(query)));
-      if (!filtered.length) { grid.innerHTML = '<div class="empty-msg">No items found matching your search.</div>'; return; }
-      filtered.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product-card";
-        const image = document.createElement("img");
-        image.src = product.image; image.alt = product.name; image.className = "product-img";
-        const info = document.createElement("div"); info.className = "product-info";
-        const category = document.createElement("div"); category.className = "product-cat"; category.textContent = product.category;
-        const title = document.createElement("div"); title.className = "product-title"; title.textContent = product.name;
-        const desc = document.createElement("div"); desc.className = "product-desc"; desc.textContent = product.desc || "";
-        const bottom = document.createElement("div"); bottom.className = "product-bottom";
-        const price = document.createElement("div"); price.className = "product-price"; price.textContent = `$${Number(product.price).toFixed(2)}`;
-        if (product.link) {
-          const buy = document.createElement("a"); buy.href = product.link; buy.target = "_blank"; buy.rel = "noopener"; buy.className = "btn"; buy.textContent = "Buy Now"; bottom.append(price, buy);
-        } else {
-          const buy = document.createElement("button"); buy.className = "btn"; buy.textContent = "Buy / Request"; buy.addEventListener("click", () => openOrderModal(product.id)); bottom.append(price, buy);
-        }
-        info.append(category, title, desc, bottom);
-        if (isAdmin) { const remove = document.createElement("button"); remove.className = "btn btn-danger"; remove.textContent = "Remove Item"; remove.addEventListener("click", () => deleteProduct(product.id)); info.append(remove); }
-        card.append(image, info); grid.appendChild(card);
-      });
-    }
-    function loginAdmin() {
-      const entered = prompt("Enter Owner PIN:");
-      if (entered === ADMIN_PIN) { isAdmin = true; document.getElementById("admin-panel").style.display = "block"; renderProducts(); window.scrollTo({ top:0, behavior:"smooth" }); }
-      else if (entered !== null) alert("Incorrect PIN.");
-    }
-    function logoutAdmin() { isAdmin = false; document.getElementById("admin-panel").style.display = "none"; renderProducts(); }
-    function addProduct(event) {
-      event.preventDefault();
-      const name = document.getElementById("pName").value.trim();
-      const price = document.getElementById("pPrice").value;
-      const category = document.getElementById("pCategory").value;
-      const desc = document.getElementById("pDesc").value.trim();
-      const link = document.getElementById("pLink").value.trim();
-      const file = document.getElementById("pImage").files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = event => {
-        products.unshift({ id:Date.now(), name, price, category, desc, link, image:event.target.result });
-        saveProducts(); document.getElementById("addProductForm").reset(); renderProducts(); alert("Item added to Omnibus!");
-      };
-      reader.readAsDataURL(file);
-    }
-    function deleteProduct(id) {
-      if (!confirm("Remove this item from Omnibus?")) return;
-      products = products.filter(product => product.id !== id); saveProducts(); renderProducts();
-    }
-    function openOrderModal(id) {
-      selectedProduct = products.find(product => product.id === id);
-      if (!selectedProduct) return;
-      document.getElementById("modalTitle").textContent = selectedProduct.name;
-      document.getElementById("modalPrice").textContent = `Price: $${Number(selectedProduct.price).toFixed(2)}`;
-      document.getElementById("orderModal").style.display = "flex";
-      document.getElementById("buyerName").focus();
-    }
-    function closeModal() { document.getElementById("orderModal").style.display = "none"; }
-    function submitOrder() {
-      if (!selectedProduct) return;
-      const name = document.getElementById("buyerName").value.trim();
-      const contact = document.getElementById("buyerContact").value.trim();
-      const notes = document.getElementById("buyerNotes").value.trim();
-      if (!name || !contact) { alert("Please enter your name and contact info."); return; }
-      const subject = encodeURIComponent(`Omnibus Order: ${selectedProduct.name}`);
-      const body = encodeURIComponent(`Item: ${selectedProduct.name} ($${Number(selectedProduct.price).toFixed(2)})\nBuyer: ${name}\nContact: ${contact}\nNotes: ${notes}`);
-      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
-      closeModal();
-    }
+    let products=[];try{const saved=JSON.parse(localStorage.getItem("omnibus_products"));if(Array.isArray(saved))products=saved}catch(e){products=[]}
+    defaultProducts.forEach(item=>{const existing=products.find(p=>p.id===item.id);if(!existing)products.push(item);else if(item.id===1||item.id===3||item.id===4||item.id===5||item.id===6||item.id===7||item.id===8){existing.name=item.name;existing.desc=item.desc;existing.image=item.image}});saveProducts();document.getElementById("year").textContent=new Date().getFullYear();
+    function saveProducts(){try{localStorage.setItem("omnibus_products",JSON.stringify(products))}catch(e){alert("Browser storage is full. Remove an item or use smaller images.")}}
+    function setCategory(cat,btn){currentCategory=cat;document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
+    function renderProducts(){const grid=document.getElementById("productGrid"),query=document.getElementById("searchInput").value.toLowerCase();grid.innerHTML="";const filtered=products.filter(p=>(currentCategory=== "All"||p.category===currentCategory)&&((p.name||"").toLowerCase().includes(query)||(p.desc||"").toLowerCase().includes(query)));if(!filtered.length){grid.innerHTML='<div class="empty-msg">No items found matching your search.</div>';return}filtered.forEach(p=>{const card=document.createElement("article");card.className="product-card";const image=document.createElement("img");image.src=p.image;image.alt=p.name;image.className="product-img";const info=document.createElement("div");info.className="product-info";const cat=document.createElement("div");cat.className="product-cat";cat.textContent=p.category;const title=document.createElement("div");title.className="product-title";title.textContent=p.name;const desc=document.createElement("div");desc.className="product-desc";desc.textContent=p.desc||"";const bottom=document.createElement("div");bottom.className="product-bottom";const price=document.createElement("div");price.className="product-price";price.textContent=`$${Number(p.price).toFixed(2)}`;if(p.link){const buy=document.createElement("a");buy.href=p.link;buy.target="_blank";buy.rel="noopener";buy.className="btn";buy.textContent="Buy Now";bottom.append(price,buy)}else{const buy=document.createElement("button");buy.className="btn";buy.textContent="Buy / Request";buy.onclick=()=>openOrderModal(p.id);bottom.append(price,buy)}info.append(cat,title,desc,bottom);if(isAdmin){const remove=document.createElement("button");remove.className="btn btn-danger";remove.textContent="Remove Item";remove.onclick=()=>deleteProduct(p.id);info.append(remove)}card.append(image,info);grid.appendChild(card)})}
+    function loginAdmin(){const entered=prompt("Enter Owner PIN:");if(entered===ADMIN_PIN){isAdmin=true;document.getElementById("admin-panel").style.display="block";renderProducts();window.scrollTo({top:0,behavior:"smooth"})}else if(entered!==null)alert("Incorrect PIN.")};function logoutAdmin(){isAdmin=false;document.getElementById("admin-panel").style.display="none";renderProducts()}
+    function addProduct(e){e.preventDefault();const name=pName.value.trim(),price=pPrice.value,category=pCategory.value,desc=pDesc.value.trim(),link=pLink.value.trim(),file=pImage.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{products.unshift({id:Date.now(),name,price,category,desc,link,image:e.target.result});saveProducts();addProductForm.reset();renderProducts();alert("Item added to Omnibus!")};reader.readAsDataURL(file)}
+    function deleteProduct(id){if(confirm("Remove this item from Omnibus?")){products=products.filter(p=>p.id!==id);saveProducts();renderProducts()}}
+    function openOrderModal(id){selectedProduct=products.find(p=>p.id===id);if(!selectedProduct)return;modalTitle.textContent=selectedProduct.name;modalPrice.textContent=`Price: $${Number(selectedProduct.price).toFixed(2)}`;orderModal.style.display="flex";buyerName.focus()}function closeModal(){orderModal.style.display="none"}
+    function submitOrder(){if(!selectedProduct)return;const name=buyerName.value.trim(),contact=buyerContact.value.trim(),notes=buyerNotes.value.trim();if(!name||!contact){alert("Please enter your name and contact info.");return}const subject=encodeURIComponent(`Omnibus Order: ${selectedProduct.name}`),body=encodeURIComponent(`Item: ${selectedProduct.name} ($${Number(selectedProduct.price).toFixed(2)})\nBuyer: ${name}\nContact: ${contact}\nNotes: ${notes}`);window.location.href=`mailto:youremail@example.com?subject=${subject}&body=${body}`;closeModal()}
     renderProducts();
   </script>
 </body>
